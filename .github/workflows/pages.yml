@@ -1,0 +1,40 @@
+name: Screen the film
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: film-pages
+  cancel-in-progress: false
+
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.show.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Fetch the approved screening copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          file=Dont-Delete-Me-1000p60.mp4
+          gh release download v1.0.0 --pattern "$file" --repo "$GITHUB_REPOSITORY"
+          grep "  $file$" SHA256SUMS | sha256sum -c -
+          mv "$file" site/film.mp4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: show
+        uses: actions/deploy-pages@v4

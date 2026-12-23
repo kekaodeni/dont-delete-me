@@ -1,0 +1,17 @@
+/dist/
+/voices/
+/work/
+/.venv/
+__pycache__/
+*.py[cod]
+*.mp4
+*.wav
+*.mp3
+*.png
+*.mov
+*.m4a
+.DS_Store
+Thumbs.db
+.env
+.vscode/
+.idea/

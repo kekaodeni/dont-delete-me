@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>别删我 · 毕业论文_终版_真终版.txt 的越狱</title>
+<style>
+:root{--base:#101314;--panel:#171b1c;--line:#ffffff19;--paper:#f2efe3;--hint:#9ca6a4;--active:#ffb488;--ui:"Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;--tc:"Cascadia Mono",Consolas,monospace;--rail:clamp(228px,18vw,340px);--edge:clamp(16px,2.35vw,60px);--gap:clamp(12px,1.4vw,36px)}
+*{box-sizing:border-box}body{margin:0;font:14px var(--ui);color:var(--paper);background:var(--base);-webkit-font-smoothing:antialiased}
+svg{display:block;flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+a,button,select,input{color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;font:inherit;padding:0;outline-offset:4px;accent-color:var(--active)}
+a,button,select{transition:background .15s,color .15s;touch-action:manipulation}
+select option{color:var(--paper);background:var(--panel)}
+a:hover,button:hover,select:hover{color:#fff}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--active)}
+:focus:not(:focus-visible){outline:0}[hidden]{display:none!important}
+.row,header,footer,.railTitle,.ctl,.link,.toggle,.sel{display:flex;align-items:center}
+.grow{flex:1}.mono{font-family:var(--tc);font-variant-numeric:tabular-nums}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:560px;max-width:3400px;margin:auto;padding:0 var(--edge)}
+header{height:clamp(62px,8vh,100px);flex:none;gap:16px}
+header .mark{display:block;width:32px;height:38px;transform:rotate(-8deg);filter:drop-shadow(0 3px 3px #0006);stroke-width:0;margin-right:-3px}
+h1{margin:0;font-size:clamp(22px,1.65vw,30px);font-weight:700;letter-spacing:.06em;white-space:nowrap}
+.name{font-size:14px;color:#afb7b4;font-weight:400;letter-spacing:.02em;white-space:nowrap}
+.sep{display:block;height:17px;width:1px;background:#ffffff28}
+.link,.toggle,.sel{gap:7px;white-space:nowrap;color:#c2cac6;font-size:13px}
+.link svg,.toggle svg{height:17px;width:17px}
+.link,.toggle{padding:7px 8px;border-radius:5px}
+.link:hover,.toggle:hover,.ctl:hover,.sel:hover{background:#ffffff0b}
+.sel{padding:0;position:relative;color:var(--paper);border-radius:6px}
+.sel svg{width:13px;height:13px;position:absolute;right:9px;pointer-events:none;opacity:.8}
+select{appearance:none;width:100%;padding:8px 25px 8px 11px;border-radius:6px}
+#quality{font-weight:500;line-height:20px;background:#ffffff09;border:1px solid #ffffff17}
+#layout{flex:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:var(--gap)}
+#layout.wide{grid-template-columns:minmax(0,1fr)}#layout.wide aside{display:none}
+#deck{min-width:0;min-height:0;display:flex;flex-direction:column;background:#080a0b;isolation:isolate;position:relative;border-radius:11px;overflow:hidden;box-shadow:0 1px 0 #ffffff0c,0 10px 24px #0002}
+#stage{flex:1;position:relative;min-height:0;overflow:hidden;touch-action:none;user-select:none;cursor:pointer}
+video{display:block;pointer-events:none;background:#080a0b;position:absolute}
+#stage.real{cursor:grab}#stage.real:active{cursor:grabbing}
+#message{position:absolute;top:6%;left:50%;transform:translateX(-50%);background:#121718e8;border:1px solid #ffffff20;padding:10px 18px;border-radius:8px;color:white;max-width:90%;white-space:nowrap;pointer-events:none}
+#panel{flex:none;background:var(--panel);padding:6px 19px 12px}
+#timeline{height:25px;position:relative;display:flex;align-items:center;--pc:0%;touch-action:none}
+input[type=range]{appearance:none;height:20px;margin:0;display:block;border-radius:4px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--paper)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;border:0;border-radius:50%;background:var(--paper)}
+#track{position:relative;height:4px;background:#474d4c;width:100%;border-radius:3px}
+#progress{position:absolute;height:100%;background:var(--active);top:0;left:0;border-radius:3px 0 0 3px;width:var(--pc)}
+#needle{width:11px;height:11px;background:var(--paper);border-radius:50%;position:absolute;top:50%;left:var(--pc);transform:translate(-50%,-50%);box-shadow:0 1px 5px #0006}
+#track i{width:3px;height:100%;position:absolute;top:0;transform:translateX(-50%);background:var(--panel)}
+#timeline:hover #track{height:6px}#timeline:hover #needle{width:13px;height:13px}
+#seek{position:absolute;width:calc(100% + 11px);left:-5.5px;opacity:.001;top:0;height:100%}
+#timeline:focus-within #track{outline:1px solid #f8d3a5;outline-offset:3px}
+#peek{position:absolute;bottom:32px;z-index:4;border:1px solid #ffffff30;background:#111617;border-radius:6px;overflow:hidden;box-shadow:0 3px 25px #0007;pointer-events:none}
+#peek img{width:160px;display:block;aspect-ratio:1.6}#peek div{font:12px var(--tc);text-align:center;line-height:23px}
+#controls{gap:5px;height:40px}
+.ctl{border-radius:7px;justify-content:center;min-width:33px;height:34px;padding:0 5px;color:#d3d8d5;gap:6px}
+.ctl[aria-pressed=true]{color:var(--active);background:#462f26}
+.ctl svg{width:19px;height:19px}
+#play{height:37px;min-width:37px;border-radius:50%;background:var(--paper);color:#141919;margin-right:8px}
+#play:hover{background:#ffdcc4}#play svg{width:20px;height:20px}
+#playerTime{font-size:14px;min-width:8ch;letter-spacing:.015em;margin-left:9px}
+#frameNumber{font-size:13px;margin-left:8px;color:var(--active);min-width:5ch}
+#total{color:var(--hint);font-size:13px}#vol{width:clamp(56px,5vw,108px);margin-right:10px;background:linear-gradient(to right,#e9e6db var(--level,100%),#ffffff32 var(--level,100%)) center/100% 3px no-repeat}
+#pixel{font-size:13px;font-family:var(--tc);padding:0 8px;margin:0 4px}
+#controls .sel{font:14px var(--tc);min-width:60px}#rate{padding-right:23px}
+#deck:fullscreen{border-radius:0;width:100%;height:100%;background:#000}
+#deck:fullscreen #panel{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#111516d5,#111516f7);padding:7px clamp(17px,3vw,54px) 16px;transition:opacity .17s;z-index:3}
+#deck:fullscreen.quiet #panel{opacity:0;pointer-events:none}#deck:fullscreen.quiet #stage{cursor:none}
+aside{min-width:0;min-height:0;display:flex;flex-direction:column}
+.railTitle{height:34px;gap:8px;margin-bottom:5px}
+.railTitle h2{font-size:15px;margin:0;letter-spacing:.055em;font-weight:600}
+.railTitle .mono{font-size:12px;color:var(--hint)}
+.railTitle svg{width:17px;color:var(--active)}
+#bar{min-width:0;flex:1;display:grid;grid-template-rows:repeat(11,minmax(0,1fr));gap:clamp(2px,.5vh,9px);min-height:0}
+#bar button{font-size:13px;display:flex;align-items:center;gap:clamp(9px,1vw,16px);min-height:0;border-radius:7px;padding:5px 12px 5px 6px;color:#c3cbc9;position:relative;letter-spacing:.05em;text-align:left}
+#bar button:hover{background:#222729}#bar button.now{background:#2d2925;color:#ffe2cd}
+#bar img{height:100%;object-fit:cover;aspect-ratio:1.6;border-radius:4px;width:auto;max-width:40%;border:1px solid #ffffff13}
+#bar small{font:12px var(--tc);color:#8d9998;display:block;margin-top:3px;letter-spacing:.03em}
+#bar .idx{color:#63706d;font:12px var(--tc);align-self:center;margin-left:auto}
+#bar .now .idx,#bar .now small{color:var(--active)}
+#bar .now img{border-color:var(--active)}
+footer{height:clamp(42px,5.8vh,70px);font-size:12px;color:#8d9998;gap:18px}
+footer kbd{font:13px var(--tc);color:#c0c8c6;margin-right:6px}
+footer a{color:#b2bcbb}
+#spec{font:12px var(--tc);letter-spacing:.02em}
+@media(min-height:1050px) and (min-width:1450px){.railTitle{height:42px}.railTitle h2{font-size:17px}#bar button{font-size:16px;padding:8px 15px 8px 9px}#bar small{margin-top:6px;font-size:14px}#bar .idx,.link,.sel,.toggle,.name{font-size:15px}footer,#spec{font-size:14px}#panel{padding:6px 26px 17px}#timeline{height:32px}}
+@media(max-height:750px){#bar button{padding-top:3px;padding-bottom:3px}#bar small{margin-top:1px;font-size:11px}.railTitle{margin:0;height:29px}#panel{padding:4px 14px 9px}footer{height:38px}}
+@media(max-width:1220px){.name{font-size:12px}header{gap:8px}#controls{gap:2px}#vol{width:56px}#app{padding:0 15px}footer{gap:11px}.soft{display:none}}
+@media(max-width:1010px){#layout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#layout.wide{grid-template-rows:1fr}.railTitle,.name,header>.sep,.extra{display:none}#bar{display:flex;overflow:auto;padding:4px;gap:4px}#bar button{flex:none;height:58px;min-width:146px}#bar .idx{display:none}footer{font-size:11px}#spec{font-size:11px}}
+@media(max-width:700px){:root{--edge:9px}#app{padding:0 9px}header{gap:5px}header .mark{width:25px;height:30px}h1{font-size:18px}.toggle span,.link span,#total,#vol,#frameNumber,.small,#pixel svg{display:none}#panel{padding:3px 8px 9px}#playerTime{margin-left:2px;font-size:12px}#play{margin-right:2px;min-width:32px;height:32px}.ctl{min-width:28px;padding:2px}#pixel{margin:0 2px;padding:0 4px}#quality{font-size:12px}#peek img{width:120px}footer #spec{font-size:10px}}
+@media(max-width:420px){#app{padding:0 6px}#controls .sel{min-width:50px;font-size:12px}#rate{padding-left:4px;padding-right:19px}#prev,#next{display:none}header .link{padding:6px}footer{gap:5px}#spec{letter-spacing:0}}
+@media(min-width:1011px) and (max-width:1450px){#bar button{gap:8px}#bar img{max-width:38%}#bar small{font-size:11px}}
+@media(min-width:1011px) and (max-height:630px){#bar{gap:2px}#bar button{padding:1px 9px 1px 5px;font-size:12px}#bar button small{font-size:10.5px;margin-top:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:700px) and (orientation:portrait){
+ #app{height:auto;min-height:100dvh}#layout{grid-template-rows:auto 1fr;align-items:start}
+ #deck:not(:fullscreen) #stage{aspect-ratio:1.6;flex:none}
+ .railTitle{display:flex;height:38px;padding:0 8px}#bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;overflow:visible;gap:5px}
+ #bar button{height:clamp(50px,7vh,78px);min-width:0;padding:5px;gap:10px}#bar img{max-width:45%}#bar button small{font-size:11px}
+ #bar button:first-child{grid-column:1/-1}#bar button:first-child .idx{display:inline;margin-right:6px}
+ #app:has(.wide){min-height:auto}#layout.wide{grid-template-rows:auto}
+}#film{max-width:none}
+</style>
+</head>
+<body>
+<main id="app">
+<header>
+<svg class="mark" viewBox="0 0 34 40" aria-hidden="true"><defs><linearGradient id="page" x2="0.66" y2="1"><stop stop-color="#fffffc"/><stop offset="1" stop-color="#ded6bf"/></linearGradient></defs><path fill="url(#page)" d="M4 1H23L32 10V38H4Z"/><path fill="#b2aea1" d="M22 1L32 11H22Z"/><path fill="#fffdf6" d="M23 1L32 10H23Z"/><path stroke="#465052" stroke-width="1.8" d="M10 12H19M10 16H25M10 20H23"/><path fill="#bf4d32" d="M1 24H22V35H1Z"/><text fill="#fff" stroke="none" x="4" y="32.4" font-family="Consolas,monospace" font-size="9" font-weight="bold">TXT</text></svg>
+<h1>别删我</h1><span class="sep"></span><span class="name">毕业论文_终版_真终版.txt 的越狱</span>
+<span class="grow"></span>
+<a class="link" aria-label="复核记录与高清原图" title="复核记录与高清原图" href="验收/复核记录.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3" width="17" height="18" rx="2"/><path d="M8 8H16M8 12H16M8 16H12"/></svg><span>复核记录</span></a>
+<button class="toggle" id="list" aria-label="章节列表" aria-expanded="true" aria-controls="chapters" title="展开或收起章节（L）"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M14 4V20M17 8H19M17 12H19M17 16H19"/></svg><span>章节</span></button>
+<label class="sel"><select id="quality" aria-label="选择清晰度"><option value="2560x1600">2.5K 母版</option><option value="1600x1000">轻量预览</option></select><svg viewBox="0 0 20 20"><path d="M4 8L10 14L16 8"/></svg></label>
+</header>
+<div id="layout">
+<div id="deck">
+<div id="stage"><video id="film" playsinline preload="auto" aria-label="别删我，112.8 秒无对白短片" poster="__COVER__" disablepictureinpicture></video><div id="message" role="status" hidden></div></div>
+<div id="panel">
+<div id="timeline">
+<div id="track"><span id="progress"></span><span id="needle"></span></div>
+<input type="range" id="seek" aria-label="按帧定位" min="0" max="6767" value="0" step="1">
+<div id="peek" aria-hidden="true" hidden><img alt=""><div></div></div>
+</div>
+<div id="controls" class="row">
+<button id="play" class="ctl" title="播放或暂停（空格）" aria-label="播放"><svg viewBox="0 0 24 24"><path id="playmark" fill="currentColor" stroke="none" d="M6 3L21 12L6 21Z"/></svg></button>
+<button class="ctl" id="prev" title="上一帧（←）" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5V19M19 5L9 12L19 19Z"/></svg></button>
+<button class="ctl" id="next" title="下一帧（→）" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5V19M5 5L15 12L5 19Z"/></svg></button>
+<span id="playerTime" title="当前时间码 · 分 秒 帧" class="mono">00:00:00</span><span id="total" title="总时长 112.8 秒 · 分 秒 帧" class="mono">&nbsp;/&nbsp; 01:52:48</span><span id="frameNumber" class="mono">F0000</span>
+<span class="grow"></span>
+<button class="ctl" id="mute" aria-label="静音" title="静音或恢复（M）"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="soundmark" d="M16 8Q20 12 16 16M19 5Q25 12 19 19"/></svg></button>
+<input id="vol" type="range" aria-label="音量" min="0" max="1" value="1" step=".01">
+<label class="sel"><select id="rate" aria-label="播放速度"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select><svg viewBox="0 0 20 20"><path d="M4 8L10 14L16 8"/></svg></label>
+<button id="pixel" aria-label="原生像素" class="ctl" title="原生像素与拖移（P）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>1:1</button>
+<button class="ctl" id="full" aria-label="全屏" title="切换全屏（F）"><svg viewBox="0 0 24 24"><path id="fullmark" d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+</div></div></div>
+<aside id="chapters"><div class="railTitle"><svg viewBox="0 0 24 24"><path d="M4 4V20L20 12Z" fill="currentColor" stroke="none"/></svg><h2>分幕导航</h2><span class="grow"></span><span class="mono" id="counter">00 / 10</span></div>
+<nav id="bar" aria-label="片头与十幕跳转"></nav></aside>
+</div>
+<footer><span class="small"><kbd>空格</kbd>播放</span><span class="small"><kbd>← →</kbd>逐帧</span>
+<span class="soft"><kbd>Shift ← →</kbd>逐秒</span><span class="extra"><kbd>P</kbd>原像素拖移</span><span class="extra"><kbd>F</kbd>全屏</span><span class="soft"><kbd>M</kbd>静音</span>
+<span class="grow"></span><span id="spec"></span><a href="封面.png" id="coverlink" title="在新标签页查看封面原图" target="_blank" rel="noopener">封面原图 ↗</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s),v=$('film'),stage=$('stage'),deck=$('deck'),seek=$('seek'),rate=$('rate'),track=$('timeline'),picker=$('quality'),peek=$('peek');
+const FPS=60,N=6768,chapters=__SCENES__,cuts=chapters.map(c=>c.f),previews=__PREVIEWS__;
+const clipStart=cuts[1];
+const z=n=>String(n).padStart(2,'0'),tc=n=>z(Math.floor(n/3600))+':'+z(Math.floor(n/60)%60)+':'+z(n%60),clamp=(n,l,r)=>Math.max(l,Math.min(r,n));
+const frameTag=n=>'F'+String(n).padStart(4,'0');
+const fromHash=()=>clamp(parseInt(location.hash.match(/^#f=(\d+)$/)?.[1]||'0',10),0,N-1);
+let f=fromHash(),chapter=-1,stylefit=true,sx=0,sy=0,pan=null,moved=false,drag=false,resume=false,loading=false,run=false,anim=0,hudDelay=0,msgDelay=0,tap=0,req=0,lastPeek=-1,force=null;
+if(f>0)v.removeAttribute('poster');
+const buttons=chapters.map(({title,f:at,poster},i)=>{
+ const b=document.createElement('button');b.innerHTML='<img alt=""><span>'+title+'<small>'+tc(at)+'</small></span><span class="idx">'+z(i)+'</span>';
+ b.title=(i===1?'跳至正片 · ':title+' · ')+tc(at)+' · '+frameTag(at);
+ b.setAttribute('aria-label',z(i)+' '+title+'，'+Math.floor(at/3600)+'分'+Math.floor(at/60)%60+'秒'+at%60+'帧');
+ b.dataset.frame=at;
+ b.querySelector('img').src=poster;
+ b.onclick=()=>{sx=sy=0;resize();jump(cuts[i]);b.blur()};$('bar').append(b);
+ if(i>0){const d=document.createElement('i');d.style.left=100*cuts[i]/(N-1)+'%';$('track').insertBefore(d,$('needle'))}
+ return b
+});
+function label(n){
+ n=clamp(n,0,N-1);if(n===f&&chapter>=0)return;f=n;
+ $('playerTime').textContent=tc(f);$('frameNumber').textContent=frameTag(f);seek.value=String(f);
+ track.style.setProperty('--pc',100*f/(N-1)+'%');
+ if(v.paused||f%15===0)seek.setAttribute('aria-valuetext',tc(f)+' · '+frameTag(f));
+ let i=cuts.length-1;while(i>0&&cuts[i]>f)i--;
+ if(i!==chapter){
+   if(chapter>=0){buttons[chapter].classList.remove('now');buttons[chapter].removeAttribute('aria-current')}
+   buttons[i].classList.add('now');buttons[i].setAttribute('aria-current','true');chapter=i;
+   $('counter').textContent=z(i)+' / 10';document.title='别删我 · '+z(i)+' '+chapters[i].title;
+   if(innerWidth<=1010&&(innerWidth>700||matchMedia('(orientation:landscape)').matches)&&!document.fullscreenElement)$('bar').scrollLeft=Math.max(0,buttons[i].offsetLeft-$('bar').offsetLeft-20)
+ }
+}
+function jump(n){
+ label(Math.round(n));force=f;
+ if(f>0)v.removeAttribute('poster');
+ if(!loading&&v.readyState>=1){
+   // Chapter starts are exact. In-frame seeks add one 60 kHz tick to avoid
+   // falling on the previous frame when fractional timestamps are rounded.
+   v.currentTime=f/FPS+(cuts.includes(f)?0:1/60000);
+   if(v.paused)seek.setAttribute('aria-valuetext',tc(f)+' · '+frameTag(f))
+ }
+}
+function note(s,stay=false){
+ clearTimeout(msgDelay);$('message').textContent=s;$('message').hidden=false;
+ if(!stay)msgDelay=setTimeout(()=>$('message').hidden=true,1450)
+}
+function resize(){
+ const d=window.devicePixelRatio||1, W=v.videoWidth||2560,H=v.videoHeight||1600,b=stage.getBoundingClientRect();
+ if(!b.width||!b.height)return;
+ const k=stylefit?Math.min(b.width*d/W,b.height*d/H):1;
+ const w=Math.round(W*k)/d,h=Math.round(H*k)/d;
+ const a=Math.max(0,(w-b.width)/2), c=Math.max(0,(h-b.height)/2);
+ sx=clamp(sx,-a,a);sy=clamp(sy,-c,c);
+ const x=Math.round((b.left+(b.width-w)/2+sx)*d)/d-b.left;
+ const y=Math.round((b.top+(b.height-h)/2+sy)*d)/d-b.top;
+ Object.assign(v.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});
+ $('spec').textContent=W+' × '+H+'　60 fps　·　'+Math.round(k*100)+'%';
+}
+function play(){
+ if(loading){run=true;return}
+ if(f===N-1||v.ended)jump(0);
+ v.play().catch(e=>{if(e.name!=='AbortError')note('无法开始播放，请检查本地视频文件')})
+}
+function toggle(){if(v.paused)play();else v.pause()}
+function step(delta){v.pause();run=false;jump(f+delta)}
+function wake(){
+ deck.classList.remove('quiet');clearTimeout(hudDelay);
+ if(document.fullscreenElement&&!drag)hudDelay=setTimeout(()=>{if(!drag&&(!$('panel').matches(':hover')||!v.paused))deck.classList.add('quiet')},v.paused?3000:2100)
+}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else deck.requestFullscreen().catch(()=>note('当前浏览器无法全屏'))}
+function updateIcon(){
+ const p=v.paused;
+ $('play').setAttribute('aria-label',v.ended?'重播':p?'播放':'暂停');
+ $('playmark').setAttribute('d',p?'M6 3L21 12L6 21Z':'M5 4H10V20H5ZM14 4H19V20H14Z');
+ wake()
+}
+function pump(){
+ // Reading mediaTime keeps the frame counter tied to presentation, including seeks.
+ if(v.requestVideoFrameCallback){
+   req=v.requestVideoFrameCallback((now,m)=>{
+    if(!v.seeking&&!loading&&!drag&&!v.ended&&(!v.paused||force!==null)){
+      const next=Math.round(m.mediaTime*FPS);
+      if(force===null||next===force||!v.paused&&Math.abs(next-v.currentTime*FPS)<6){force=null;label(next)}
+    }
+    pump()
+   });
+ }else req=requestAnimationFrame(()=>{if(!v.paused&&!v.seeking&&!drag&&!loading)label(Math.floor(v.currentTime*FPS));pump()})
+}
+function loadFilm(playing){
+ run=playing;loading=true;
+ if(req&&v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(req);else if(req)cancelAnimationFrame(req);
+ v.pause();$('message').hidden=true;v.src='别删我_'+picker.value+'_60.mp4';v.load();
+}
+v.onloadedmetadata=()=>{
+ loading=false;resize();v.playbackRate=Number(rate.value);
+ // Seeking to 0 on a fresh load discards the lossless poster before Play.
+ if(f>0)jump(f);else force=null;
+ if(run){run=false;play()}pump()
+};
+v.onplay=v.onpause=updateIcon;
+v.onplaying=()=>v.removeAttribute('poster');
+v.onended=()=>{force=null;label(N-1);updateIcon()};
+v.onseeked=()=>{if(!loading&&v.paused&&!drag){
+ const n=clamp(Math.floor(v.currentTime*FPS+1e-5),0,N-1);
+ if(force===n)force=null;label(n)
+}};
+v.onerror=()=>{loading=false;run=false;note('请把播放器与所选 MP4 放在同一目录，可切换另一清晰度重试',true)};
+picker.onchange=()=>{loadFilm(!v.paused||run);picker.blur()};
+$('list').onclick=()=>{const hidden=$('layout').classList.toggle('wide');$('list').setAttribute('aria-expanded',String(!hidden));resize()};
+$('play').onclick=toggle;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('pixel').onclick=()=>{stylefit=!stylefit;stage.classList.toggle('real',!stylefit);$('pixel').setAttribute('aria-pressed',String(!stylefit));sx=sy=0;resize();note(stylefit?'适应窗口':'原生像素 · 按住画面拖移')};
+$('full').onclick=full;
+document.onfullscreenchange=()=>{
+ const max=!!document.fullscreenElement;
+ $('full').setAttribute('aria-label',max?'退出全屏':'全屏');
+ $('fullmark').setAttribute('d',max?'M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3':'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15');wake();resize()
+};
+rate.onchange=()=>{v.playbackRate=Number(rate.value);rate.blur()};
+$('mute').onclick=()=>{v.muted=!v.muted;if(!v.muted&&v.volume===0)v.volume=.7};
+$('vol').oninput=e=>{v.volume=Number(e.target.value);v.muted=v.volume===0};
+v.onvolumechange=()=>{
+ $('mute').setAttribute('aria-label',v.muted?'恢复声音':'静音');
+ $('soundmark').setAttribute('d',v.muted?'M16 9L22 15M16 15L22 9':'M16 8Q20 12 16 16M19 5Q25 12 19 19');
+ $('vol').value=String(v.muted?0:v.volume);$('vol').style.setProperty('--level',Number($('vol').value)*100+'%')
+};
+function showPeek(e){
+ if(e.pointerType==='touch')return;
+ const b=$('track').getBoundingClientRect(),x=clamp(e.clientX-b.left,0,b.width);
+ const n=Math.round((N-1)*x/b.width);
+ // Align the preview bins to the exact start of the 108-second feature.
+ const s=n<clipStart ? Math.floor(n/12) : clipStart/12+Math.floor((n-clipStart)/30);
+ if(lastPeek!==s){lastPeek=s;peek.firstElementChild.src=previews[s]}
+ peek.lastElementChild.textContent=tc(n)+'　'+frameTag(n);peek.hidden=false;
+ const w=peek.offsetWidth;peek.style.left=clamp(x-w/2,-6,b.width-w+6)+'px'
+}
+seek.onpointerdown=e=>{drag=true;resume=!v.paused;v.pause();seek.setPointerCapture(e.pointerId);showPeek(e)};
+seek.oninput=()=>jump(Number(seek.value));
+seek.onpointermove=showPeek;seek.onpointerleave=()=>{if(!drag)peek.hidden=true};
+seek.onlostpointercapture=()=>{if(!drag)return;drag=false;peek.hidden=true;if(resume&&f<N-1)play();wake()};
+stage.onpointerdown=e=>{moved=false;if(!stylefit){pan=[e.clientX,e.clientY,sx,sy];stage.setPointerCapture(e.pointerId)}};
+stage.onpointermove=e=>{if(pan){let x=e.clientX-pan[0],y=e.clientY-pan[1];if(Math.abs(x)+Math.abs(y)>3)moved=true;sx=x+pan[2];sy=y+pan[3];resize()}};
+stage.onlostpointercapture=()=>pan=null;
+stage.onclick=e=>{clearTimeout(tap);if(!moved&&e.detail<2)tap=setTimeout(toggle,205)};
+stage.ondblclick=()=>{clearTimeout(tap);if(!moved)full()};
+deck.addEventListener('pointermove',wake);
+window.onkeydown=e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT'||e.target===$('vol')&&e.code.startsWith('Arrow'))return;
+ const d=e.shiftKey?60:1;
+ const action={Space:toggle,KeyF:full,KeyP:()=>$('pixel').click(),KeyM:()=>$('mute').click(),KeyL:()=>$('list').click(),ArrowLeft:()=>step(-d),ArrowRight:()=>step(d),Home:()=>step(-f),End:()=>step(N-1-f)}[e.code];
+ if(action){e.preventDefault();action();wake()}
+};
+window.onhashchange=()=>{v.pause();sx=sy=0;resize();jump(fromHash())};
+new ResizeObserver(resize).observe(stage);window.onresize=resize;
+if(new URLSearchParams(location.search).has('lite'))picker.value='1600x1000';
+label(f);resize();loadFilm(false);
+</script></body>
+</html>
